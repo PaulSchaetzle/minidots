@@ -20,3 +20,6 @@ focus-lost  = true
 
 [keys.normal]
 "ret" = "goto_word"
+
+[keys.normal.space]
+"B" = ":sh git blame -L %{cursor_line},%{cursor_line} %{buffer_name}"

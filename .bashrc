@@ -36,7 +36,7 @@ alias ls="ls --color=auto"
 alias la="ls -a --color=auto"
 alias ll="ls -l --color=auto"
 alias grep="grep --color=auto"
-alias ytm="yt-dlp -x --audio-format opus --add-metadata --embed-thumbnail"
+alias ytm="yt-dlp -x --audio-format mp3 --add-metadata --embed-thumbnail"
 
 # Start TMUX and attach to a session if one exists
 if command -v tmux &> /dev/null && [ -n "$PS1" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]] && [ -z "$TMUX" ]; then
@@ -52,5 +52,5 @@ if [ -f "$HOME/.cargo/env" ]; then
 fi
 
 if command -v jj &> /dev/null; then
-    source <(jj util completion bash)
+    source <(COMPLETE=bash jj)
 fi

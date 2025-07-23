@@ -8,9 +8,6 @@ email = "pschaetzle@testo.de"
 commit_trailers = '''
 format_signed_off_by_trailer(self)'''
 
-[diff]
-tool = "delta"
-
 [ui]
 diff-formatter = ":git" # required by `delta`
 pager=["delta", "--pager", "less -FRX"] # Keeps output from the terminal after closing the pager
