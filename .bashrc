@@ -24,11 +24,7 @@ export EDITOR=hx
 export COLORTERM=truecolor
 
 # Prompt
-if $(declare -f __git_ps1 > /dev/null); then
-    PS1='\[\e[34;1m\]\w\[\e[32;1m\]$(__git_ps1)\[\e[35;1m\] > \[\e[0m\]'
-else
-    PS1='\[\e[34;1m\]\w\[\e[35;1m\] > \[\e[0m\]'
-fi
+PS1='\[\e[34;1m\]\w\[\e[35;1m\] > \[\e[0m\]'
 
 # Aliases
 alias l="ls --color=auto"

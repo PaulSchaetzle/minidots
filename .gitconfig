@@ -29,13 +29,16 @@
 
 [core]
 	pager = delta
-	excludesFile = ~/.gitignore
+	# excludesFile = ~/.gitignore
 
 [delta]
 	navigate = true  # use n and N to move between diff sections
 
 [merge]
 	conflictstyle = zdiff3
+
+[pretty]
+	fixes = Fixes: %h (\"%s\")
 
 [pull]
 	ff = only

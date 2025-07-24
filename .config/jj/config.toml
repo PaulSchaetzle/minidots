@@ -8,13 +8,22 @@ email = "pschaetzle@testo.de"
 commit_trailers = '''
 format_signed_off_by_trailer(self)'''
 
+[diff]
+tool = "delta --light"
+
 [ui]
 diff-formatter = ":git" # required by `delta`
-pager=["delta", "--pager", "less -FRX"] # Keeps output from the terminal after closing the pager
+pager=["delta", "--pager", "less -FRX", "--light"] # Keeps output from the terminal after closing the pager
 
 # These options allow for `jj diff` and `jj show` to clear the output from the terminal after closing the pager.
 [[--scope]]
 --when.commands = ["diff", "show"]
 
 [--scope.ui]
-pager = "delta"
+pager = "delta --light"
+
+[template-aliases]
+fixes = '"Fixes: " ++ commit_id.short() ++ " " ++ "(" ++ description.first_line() ++")"'
+
+[aliases]
+fixes = ["log", "--no-graph", "-T", "fixes"]
